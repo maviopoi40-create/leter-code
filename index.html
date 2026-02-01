@@ -1,0 +1,178 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <title>Digital User Information Collection</title>    <style>  
+    body {  
+      font-family: "Poppins", Arial, sans-serif;  
+      background: #f0f2f5;  
+      margin: 0;  
+      color: #333;  
+    }  
+  
+    header {  
+      background: linear-gradient(135deg, #11998e, #38ef7d);  
+      padding: 30px;  
+      text-align: center;  
+      color: white;  
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);  
+    }  
+  
+    h1 { margin: 0; }  
+  
+    .container {  
+      width: 90%;  
+      max-width: 900px;  
+      margin: 30px auto;  
+      display: grid;  
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));  
+      gap: 20px;  
+    }  
+  
+    .card {  
+      background: white;  
+      border-radius: 12px;  
+      padding: 20px;  
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);  
+    }  
+  
+    label {  
+      margin-top: 10px;  
+      display: block;  
+      font-weight: 500;  
+    }  
+  
+    input, select, textarea, button {  
+      width: 100%;  
+      padding: 10px;  
+      margin-top: 5px;  
+      border-radius: 6px;  
+      border: 1px solid #ccc;  
+      box-sizing: border-box;  
+    }  
+  
+    button {  
+      background: #11998e;  
+      color: white;  
+      border: none;  
+      cursor: pointer;  
+      margin-top: 15px;  
+    }  
+  
+    button:hover {  
+      background: #38ef7d;  
+    }  
+  
+    .output {  
+      background: #f1f1f1;  
+      padding: 10px;  
+      border-radius: 6px;  
+      margin-top: 10px;  
+      min-height: 25px;  
+      font-weight: 500;  
+    }  
+  
+    .error { color: red; }  
+    .success { color: green; }  
+  </style>  </head>  <body>  <header>  
+  <h1>Digital User Information Collection</h1>  
+  <p>Collecting user data using DOM, Events & Validation</p>  
+</header>  <div class="container">    <!-- USER FORM -->    <div class="card">  
+    <h2>User Registration Form</h2>  <form id="userForm">  
+  <label>Full Name</label>  
+  <input type="text" id="name" placeholder="Enter full name">  
+
+  <label>Email</label>  
+  <input type="email" id="email" placeholder="Enter email">  
+
+  <label>Phone Number</label>  
+  <input type="text" id="phone" placeholder="Enter phone number">  
+
+  <label>Age</label>  
+  <input type="number" id="age" placeholder="Enter age">  
+
+  <label>Gender</label>  
+  <select id="gender">  
+    <option value="">Select gender</option>  
+    <option>Male</option>  
+    <option>Female</option>  
+  </select>  
+
+  <button type="submit">Submit Information</button>  
+</form>  
+
+<p id="formMessage" class="output"></p>
+
+  </div>    <!-- LIVE DATA DISPLAY -->    <div class="card">  
+    <h2>Live User Data (DOM + Events)</h2>  
+    <p><strong>Name:</strong> <span id="liveName">-</span></p>  
+    <p><strong>Email:</strong> <span id="liveEmail">-</span></p>  
+    <p><strong>Phone:</strong> <span id="livePhone">-</span></p>  
+    <p><strong>Age:</strong> <span id="liveAge">-</span></p>  
+    <p><strong>Gender:</strong> <span id="liveGender">-</span></p>  
+  </div>  </div>  <script>  
+  // DOM Elements  
+  const form = document.getElementById("userForm");  
+  const message = document.getElementById("formMessage");  
+  
+  const nameInput = document.getElementById("name");  
+  const emailInput = document.getElementById("email");  
+  const phoneInput = document.getElementById("phone");  
+  const ageInput = document.getElementById("age");  
+  const genderInput = document.getElementById("gender");  
+  
+  // LIVE INPUT EVENTS (DOM + input event)  
+  nameInput.addEventListener("input", () => {  
+    document.getElementById("liveName").textContent = nameInput.value;  
+  });  
+  
+  emailInput.addEventListener("input", () => {  
+    document.getElementById("liveEmail").textContent = emailInput.value;  
+  });  
+  
+  phoneInput.addEventListener("input", () => {  
+    document.getElementById("livePhone").textContent = phoneInput.value;  
+  });  
+  
+  ageInput.addEventListener("input", () => {  
+    document.getElementById("liveAge").textContent = ageInput.value;  
+  });  
+  
+  genderInput.addEventListener("change", () => {  
+    document.getElementById("liveGender").textContent = genderInput.value;  
+  });  
+  
+  // FORM SUBMIT EVENT + VALIDATION  
+  form.addEventListener("submit", function(e) {  
+    e.preventDefault();  
+  
+    if (  
+      nameInput.value === "" ||  
+      emailInput.value === "" ||  
+      phoneInput.value === "" ||  
+      ageInput.value === "" ||  
+      genderInput.value === ""  
+    ) {  
+      message.textContent = "❌ Fadlan buuxi dhammaan xogta!";  
+      message.className = "output error";  
+      return;  
+    }  
+  
+    if (phoneInput.value.length < 9) {  
+      message.textContent = "❌ Phone number ma saxna!";  
+      message.className = "output error";  
+      return;  
+    }  
+  
+    if (ageInput.value < 18) {  
+      message.textContent = "❌ Da'du waa in ay ka weyn tahay 18!";  
+      message.className = "output error";  
+      return;  
+    }  
+  
+    message.textContent = "✅ Xogta si guul leh ayaa loo diiwaangeliyey!";  
+    message.className = "output success";  
+  
+    form.reset();  
+  });  
+</script>  </body>  
+</html>
